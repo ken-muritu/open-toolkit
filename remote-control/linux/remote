@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# remote: control a Windows laptop over Tailscale + SSH + Remote Desktop.
+#   remote add <name> <windows-user> <tailscale-ip-or-name>   save a laptop
+#   remote key                                                 show (or create) your public key
+#   remote ssh <name> [command...]                             terminal
+#   remote desktop <name>                                      full screen (Remote Desktop)
+#   remote put <name> <local> [remote-dir]   |   remote get <name> <remote-path> [local-dir]
+#   remote doctor <name>                                       check every link and say what is wrong
+#   remote list
+set -u
+KEY="$HOME/.ssh/id_ed25519_remote"; CFG="$HOME/.ssh/config"; DB="${XDG_CONFIG_HOME:-$HOME/.config}/open-toolkit/hosts"
+mkdir -p "$(dirname "$DB")" "$HOME/.ssh"; chmod 700 "$HOME/.ssh"; touch "$DB"
+die(){ echo "remote: $*" >&2; exit 1; }
+get(){ awk -v n="$1" -v f="$2" '$1==n{print $f}' "$DB"; }
+need(){ [ -n "$(get "$1" 1)" ] || die "unknown laptop '$1'. Add it: remote add $1 <windows-user> <tailscale-ip>"; }
+SSHO=(-i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=30)
+case "${1:-help}" in
+ key) [ -f "$KEY" ] || ssh-keygen -t ed25519 -N '' -C "remote-$(hostname)" -f "$KEY" >/dev/null
+      echo "Paste this whole line into the Windows setup command (-PublicKey \"...\"):"; cat "$KEY.pub";;
+ add) [ $# -eq 4 ] || die "usage: remote add <name> <windows-user> <host>"; grep -v "^$2 " "$DB" > "$DB.t"; echo "$2 $3 $4" >> "$DB.t"; mv "$DB.t" "$DB"; echo "saved $2 -> $3@$4"
+      [ -f "$KEY" ] || "$0" key;;
+ list) cat "$DB";;
+ ssh) need "${2:-}"; n=$2; shift 2; exec ssh "${SSHO[@]}" "$(get "$n" 2)@$(get "$n" 3)" "$@";;
+ desktop) need "${2:-}"; u=$(get "$2" 2); h=$(get "$2" 3)
+      if command -v xfreerdp3 >/dev/null; then exec xfreerdp3 /v:"$h" /u:"$u" /dynamic-resolution /cert:ignore +clipboard
+      elif command -v xfreerdp >/dev/null; then exec xfreerdp /v:"$h" /u:"$u" /dynamic-resolution /cert:ignore +clipboard
+      elif command -v remmina >/dev/null; then exec remmina -c "rdp://$u@$h"
+      else die "no Remote Desktop client. Install one: sudo apt install freerdp3-x11   (or: sudo apt install remmina)"; fi;;
+ put) need "${2:-}"; [ -e "${3:-}" ] || die "usage: remote put <name> <file> [remote-dir]"; scp -r "${SSHO[@]}" "$3" "$(get "$2" 2)@$(get "$2" 3):${4:-.}";;
+ get) need "${2:-}"; [ -n "${3:-}" ] || die "usage: remote get <name> <remote-path> [local-dir]"; scp -r "${SSHO[@]}" "$(get "$2" 2)@$(get "$2" 3):$3" "${4:-.}";;
+ doctor) need "${2:-}"; u=$(get "$2" 2); h=$(get "$2" 3); bad=0
+      ok(){ echo "  OK   $*"; }; no(){ echo "  FAIL $*"; bad=1; }
+      command -v tailscale >/dev/null && ok "tailscale installed" || no "tailscale not installed on this laptop (https://tailscale.com/download)"
+      tailscale status >/dev/null 2>&1 && ok "tailscale signed in" || no "tailscale not signed in: run 'sudo tailscale up'"
+      ping -c1 -W3 "$h" >/dev/null 2>&1 && ok "$h answers ping" || no "$h does not answer: is the Windows laptop on, online, signed in to the SAME Tailscale account?"
+      timeout 5 bash -c "</dev/tcp/$h/22" 2>/dev/null && ok "SSH port open" || no "SSH port closed: run windows/setup.ps1 as administrator on the Windows laptop"
+      [ -f "$KEY" ] && ok "key exists" || no "no key yet: run 'remote key'"
+      ssh "${SSHO[@]}" "$u@$h" 'echo ok' 2>/dev/null | grep -q ok && ok "SSH login works" || no "SSH login refused: the Windows laptop does not have your key. Run 'remote key' and pass it to setup.ps1 -PublicKey"
+      timeout 5 bash -c "</dev/tcp/$h/3389" 2>/dev/null && ok "Remote Desktop port open" || no "Remote Desktop port closed (Windows Home cannot host it; terminal still works)"
+      exit $bad;;
+ *) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//';;
+esac

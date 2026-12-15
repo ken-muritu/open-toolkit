@@ -1,0 +1,6 @@
+*.log
+*.key
+*.pem
+id_*
+hb-*.json
+STOP
