@@ -2,13 +2,13 @@
 <p align="center">Tools, guides and Claude Code skills from real work. By <a href="https://linktr.ee/muri_tuu"><b>Kennedy Muritu</b></a> · <a href="https://www.daelus.co.ke"><b>Daelus</b></a>.</p>
 
 <p align="center">
-  <a href="https://linktr.ee/muri_tuu"><img src="https://img.shields.io/badge/Linktree-14532d?style=for-the-badge&logo=linktree&logoColor=white" alt="Linktree"></a>
-  <a href="https://www.muritu.top"><img src="https://img.shields.io/badge/muritu.top-111111?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
-  <a href="https://www.daelus.co.ke"><img src="https://img.shields.io/badge/Daelus-111111?style=for-the-badge" alt="Daelus"></a>
-  <a href="https://www.youtube.com/@muri_tuu"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
-  <a href="https://x.com/muri_tuu"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
-  <a href="https://www.instagram.com/muri_tuu"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
-  <a href="https://github.com/ken-muritu"><img src="https://img.shields.io/badge/GitHub-24292f?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+  <a href="https://linktr.ee/muri_tuu"><img src="assets/icons/linktree.png" width="20" height="20" align="top" alt=""> Linktree</a> &nbsp;·&nbsp;
+  <a href="https://www.muritu.top"><img src="assets/icons/muritu.svg" width="20" height="20" align="top" alt=""> muritu.top</a> &nbsp;·&nbsp;
+  <a href="https://www.daelus.co.ke"><img src="assets/icons/daelus.png" width="20" height="20" align="top" alt=""> Daelus</a> &nbsp;·&nbsp;
+  <a href="https://www.youtube.com/@muri_tuu"><img src="assets/icons/youtube.png" width="20" height="20" align="top" alt=""> YouTube</a> &nbsp;·&nbsp;
+  <a href="https://x.com/muri_tuu"><img src="assets/icons/x.png" width="20" height="20" align="top" alt=""> X</a> &nbsp;·&nbsp;
+  <a href="https://www.instagram.com/muri_tuu"><img src="assets/icons/instagram.png" width="20" height="20" align="top" alt=""> Instagram</a> &nbsp;·&nbsp;
+  <a href="https://github.com/ken-muritu"><img src="assets/icons/github.png" width="20" height="20" align="top" alt=""> GitHub</a>
 </p>
 
 ## Tools
