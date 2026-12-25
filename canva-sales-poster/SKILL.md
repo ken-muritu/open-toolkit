@@ -15,7 +15,7 @@ Effect layers: `scripts/make-layers.sh`.
 3. **Sell the product.** The product is the hero. No people cleaning, no brooms, no "event" imagery.
 4. **Never invent facts.** Delivery, payment terms, sizes, guarantees: only what the owner gave.
    (A "Delivered to you · Pay on delivery" line was added once without approval and had to be removed.)
-5. **Keep Ken's wording.** If the owner edits text in Canva (e.g. "Scan to Order"), that wins.
+5. **Keep the owner's wording.** If the owner edits text in Canva (e.g. "Scan to Order"), that wins.
 6. When something fails, find another route that keeps the intent, then say what changed.
 
 ## Workflow
