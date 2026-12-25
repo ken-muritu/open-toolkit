@@ -30,6 +30,8 @@ Copy a folder into `~/.claude/skills/`.
 | [**slow-charge-fix**](slow-charge-fix/SKILL.md) | Find out why a Linux laptop charges slowly |
 | [**windows-terminal-tab-safety**](windows-terminal-tab-safety/SKILL.md) | Stop closing terminal tabs by mistake |
 | [**x-post-raw-collection**](x-post-raw-collection/SKILL.md) | Save X posts, media and links for study |
+| [**canva-sales-poster**](canva-sales-poster/SKILL.md) | Product poster in Canva, plus WhatsApp Status and print versions |
+| [**oci-public-instance-networking**](oci-public-instance-networking/SKILL.md) | Why you cannot reach your Oracle Cloud server, layer by layer |
 | [**token-economy**](token-economy/SKILL.md) | Full-quality work with fewer tokens |
 | [**pro-work**](pro-work/SKILL.md) | One working standard: no assumptions, proof before "done", no filler |
 | [**claude-usage-guardrail**](claude-usage-guardrail/SKILL.md) | Hooks and a status line that stop you running out of Claude quota |
