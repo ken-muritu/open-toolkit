@@ -25,6 +25,7 @@ Copy a folder into `~/.claude/skills/`.
 | Skill | What it does |
 |---|---|
 | [**clipping**](clipping/GUIDE.md) | Turn a long video into a captioned, credited short (guide works without AI) |
+| [**youtube**](youtube/PLAYBOOK.md) | How we plan, cut, check, schedule and protect our Shorts |
 | [**android-phone-control**](android-phone-control/SKILL.md) | Mirror and control an Android phone from Windows |
 | [**android-home-screen-organizer**](android-home-screen-organizer/SKILL.md) | Sort a Samsung home screen into folders over adb |
 | [**slow-charge-fix**](slow-charge-fix/SKILL.md) | Find out why a Linux laptop charges slowly |
